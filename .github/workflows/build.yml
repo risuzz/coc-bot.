@@ -12,11 +12,9 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         
-    - name: Download and Setup Gradle 8.1.0
-      run: |
-        wget https://github.com/gradle/gradle-distributions/releases/download/v8.1.0/gradle-8.1.0-bin.zip
-        unzip -q gradle-8.1.0-bin.zip
-        echo "$PWD/gradle-8.1.0/bin" >> $GITHUB_PATH
+    # Dùng lại action setup-gradle nhưng lấy phiên bản từ file cấu hình wrapper
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v3
         
     - name: Build with Gradle
       run: gradle wrapper && ./gradlew assembleDebug
