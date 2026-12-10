@@ -1,26 +1,30 @@
-name: Build APK
-on: [push]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    
-    - name: set up JDK 17
-      uses: actions/setup-java@v4
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        
-    # Dùng lại action setup-gradle nhưng lấy phiên bản từ file cấu hình wrapper
-    - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
-        
-    - name: Build with Gradle
-      run: gradle wrapper && ./gradlew assembleDebug
-      
-    - name: Upload APK
-      uses: actions/upload-artifact@v4
-      with:
-        name: App-Debug
-        path: app/build/outputs/apk/debug/app-debug.apk
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.rjuz.cocbot'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.rjuz.cocbot"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("com.google.android.material:material:1.11.0")
+}
