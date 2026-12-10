@@ -12,6 +12,12 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         
+    - name: Setup Gradle 8.1.0
+      run: |
+        wget https://services.gradle.org/distributions/gradle-8.1.0-bin.zip
+        unzip -d $HOME/gradle gradle-8.1.0-bin.zip
+        echo "$HOME/gradle/gradle-8.1.0/bin" >> $GITHUB_PATH
+        
     - name: Build with Gradle
       run: gradle wrapper && ./gradlew assembleDebug
       
