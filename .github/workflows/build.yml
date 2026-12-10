@@ -12,14 +12,14 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         
-    # Sử dụng Action của Gradle để tự tải Gradle Wrapper
-    - name: Setup Gradle
-      uses: gradle/gradle-build-action@v3
-      with:
-        gradle-version: '8.1.0'
+    - name: Download and Setup Gradle 8.1.0
+      run: |
+        wget https://github.com/gradle/gradle-distributions/releases/download/v8.1.0/gradle-8.1.0-bin.zip
+        unzip -q gradle-8.1.0-bin.zip
+        echo "$PWD/gradle-8.1.0/bin" >> $GITHUB_PATH
         
     - name: Build with Gradle
-      run: ./gradlew assembleDebug
+      run: gradle wrapper && ./gradlew assembleDebug
       
     - name: Upload APK
       uses: actions/upload-artifact@v4
