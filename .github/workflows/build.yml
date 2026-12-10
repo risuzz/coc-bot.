@@ -12,10 +12,11 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
         
+    # Sử dụng Action của Gradle để tự tải Gradle Wrapper
     - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
+      uses: gradle/gradle-build-action@v3
       with:
-        gradle-version: 'v8.1.0'
+        gradle-version: '8.1.0'
         
     - name: Build with Gradle
       run: ./gradlew assembleDebug
